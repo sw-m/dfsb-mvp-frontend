@@ -14,3 +14,4 @@ Para utilizar a aplicação corretamente, o backend já deve estar em execução
 ```
 (env)$ flask run --host 0.0.0.0 --port 5000
 ```
+link do backend - https://github.com/sw-m/dfsb-mvp-backend.git
