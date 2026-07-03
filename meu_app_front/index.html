@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureCom | Status Page</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="img/logo.png" alt="FutureCom Logo" class="logo">
+        </div>
+        <div class="role-selector">
+            <label for="role">Perfil:</label>
+            <select id="role" onchange="toggleAdminPanel()">
+                <option value="visualizador">Visualizador</option>
+                <option value="operador">Operador (Modo Edição)</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <section id="admin-panel" class="hidden">
+            <div class="card">
+                <h2>Registrar Nova Ocorrência</h2>
+                <form id="form-aviso" onsubmit="adicionarAviso(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="servico_id">Serviço Afetado:</label>
+                            <select id="servico_id" required>
+                                <option value="" disabled selected>Carregando serviços...</option>
+                                </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo">Classificação do Evento:</label>
+                            <select id="tipo" required>
+                                <option value="manutencao">Manutenção Programada (Azul)</option>
+                                <option value="baixo_impacto">Baixo Impacto (Amarelo)</option>
+                                <option value="critico">Incidente Crítico (Vermelho)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descricao">Descrição / Detalhes:</label>
+                        <textarea id="descricao" rows="3" placeholder="Descreva o que está acontecendo..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="data_evento">Data e Hora do Evento:</label>
+                            <input type="datetime-local" id="data_evento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="previsao_termino">Previsão de Término (Opcional):</label>
+                            <input type="datetime-local" id="previsao_termino">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Registrar Evento</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="status-board">
+            <div class="board-header">
+                <h2>Status da Infraestrutura</h2>
+                <span class="subtitle">Histórico dos últimos 15 dias</span>
+            </div>
+            
+            <div id="services-container">
+                <div class="loading">Carregando status dos serviços...</div>
+            </div>
+        </section>
+
+        <section id="details-panel" class="hidden">
+            <div class="details-card">
+                <div class="details-header">
+                    <h3 id="details-title">Ocorrências do Dia</h3>
+                    <button onclick="fecharDetalhes()" class="btn-close">&times;</button>
+                </div>
+                <div id="details-content">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
